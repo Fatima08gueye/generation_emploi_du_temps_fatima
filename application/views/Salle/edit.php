@@ -32,12 +32,13 @@
                     'Salle 5' => 'Salle 5',
                     'Salle 6' => 'Salle 6',
                     'Salle 7' => 'Salle 7',
+                    'Salle 8' => 'Salle 8',
+                    'Salle 9' => 'Salle 9',
+                    'Salle 10' => 'Salle 10',
                     'Labo PC' => 'Labo PC',
                     'Labo SVT' => 'Labo SVT',
                     'Labo Technique' => 'Labo Technique',
                     'Pas de salle' => 'Pas de salle',
-                    'Salle 2' => 'Salle 2',
-                    'Salle 2' => 'Salle 2',
                 ];
                 
                 echo form_dropdown(

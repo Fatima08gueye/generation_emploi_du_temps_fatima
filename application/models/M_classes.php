@@ -70,22 +70,20 @@ class M_classes extends CI_Model
         return $this->db->delete('classe', ['idClasse' => $id]);
     }
 
-    public function get_classes_by_niveau($idNiveau)
+    public function get_classes_by_niveau_serie($idNiveau)
     {
-        $this->db->select('idClasse, nomClasse');
+        // Exemple de requête qui utilise les deux paramètres
+        $this->db->select('*');
+        $this->db->from('classe');
         $this->db->where('idNiveau', $idNiveau);
-        $query = $this->db->get('classe');
+        // $this->db->where('idSerie', $idSerie);
+        $query = $this->db->get();
 
+        // Retourner les résultats
         return $query->result();
     }
-
-    // public function get_classes_by_niveau_serie($idNiveau)
-    // {
-    //     $this->db->select('*');
-    //     $this->db->from('classe');
-    //     $this->db->where('idNiveau', $idNiveau);
-    //     $query = $this->db->get();
-
-    //     return $query->result();
-    // }
 }
+
+
+    
+

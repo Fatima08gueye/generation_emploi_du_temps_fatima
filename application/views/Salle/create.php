@@ -29,6 +29,9 @@
                         <option value="Salle 5">Salle 5</option>
                         <option value="Salle 6">Salle 6</option>
                         <option value="Salle 7">Salle 7</option>
+                        <option value="Salle 8">Salle 8</option>
+                        <option value="Salle 9">Salle 9</option>
+                        <option value="Salle 10">Salle 10</option>
                         <option value="Labo PC">Labo PC</option>
                         <option value="Labo SVT">Labo SVT</option>
                         <option value="Labo Technique">Labo Technique</option>

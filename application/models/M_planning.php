@@ -9,33 +9,79 @@ class M_planning extends CI_Model
         parent::__construct();
     }
 
-    public function get_all_planning()
+    public function get_all_plannings()
     {
-        // Sélectionner les colonnes nécessaires, y compris les informations des clés étrangères
-        $this->db->select('planning.id_planning_horaire,planning.jour_planning,planning.heure_debut,planning.heure_fin,
-        discipline.codeDiscipline,professeur.nomProfesseur,classe.codeClasse,salle.libelleSalle');
+        $this->db->select('classes.nomClasse as classe, planning.jours as jour, planning.heure_debut, planning.heure_fin, 
+                           disciplines.codeDiscipline as discipline, salles.libelleSalle as salle, professeurs.nomProfesseur as professeur');
         $this->db->from('planning');
-
-        // Jointures avec les tables associées
-        $this->db->join('discipline', 'planning.idDiscipline = discipline.idDiscipline', 'left');
-        $this->db->join('professeur', 'planning.idProfesseur = professeur.idProfesseur', 'left');
-        $this->db->join('classe', 'planning.idClasse = classe.idClasse', 'left');
-        $this->db->join('salle', 'planning.idSalle = salle.idSalle', 'left');
-
-        // Exécuter la requête
+        $this->db->join('classes', 'planning.idClasse = classes.idClasse');
+        $this->db->join('disciplines', 'planning.idDiscipline = disciplines.idDiscipline');
+        $this->db->join('salles', 'planning.idSalle = salles.idSalle');
+        $this->db->join('professeurs', 'planning.idProfesseur = professeurs.idProfesseur');
         $query = $this->db->get();
-
-        // Retourner le résultat sous forme de tableau
-        return $query->result_array();
+        return $query->result();
     }
 
-    // public function get_classes_by_niveau($niveau) {
-    //     // Vérifier que le paramètre n'est pas vide
-    //     if (empty($niveau)) {
-    //         return [];
-    //     }
-    // }
-    // public function generation_par_niveau() {
+    public function get_heures_utilisees($idClasse, $idDiscipline)
+{
+    $this->db->select('SUM(TIMESTAMPDIFF(HOUR, heure_debut, heure_fin)) as heures_utilisees');
+    $this->db->from('planning');
+    $this->db->where('idClasse', $idClasse);
+    $this->db->where('idDiscipline', $idDiscipline);
+    $query = $this->db->get();
 
-    // }
+    if ($query->num_rows() > 0) {
+        return (int)$query->row()->heures_utilisees;
+    }
+    return 0;
 }
+
+ // Vérifie la disponibilité d'une classe
+ public function is_class_available($idClasse, $jour, $heure_debut, $heure_fin) {
+    $this->db->where('idClasse', $idClasse);
+    $this->db->where('jour_planning', $jour);
+    $this->db->group_start();
+    $this->db->where('heure_debut <=', $heure_debut);
+    $this->db->where('heure_fin >', $heure_debut);
+    $this->db->or_group_start();
+    $this->db->where('heure_debut <', $heure_fin);
+    $this->db->where('heure_fin >=', $heure_fin);
+    $this->db->group_end();
+    $this->db->group_end();
+    $query = $this->db->get('planning');
+    return $query->num_rows() === 0; // TRUE si disponible
+}
+
+// Vérifie la disponibilité d'un professeur
+public function is_prof_available($idProfesseur, $jour, $heure_debut, $heure_fin) {
+    $this->db->where('idProfesseur', $idProfesseur);
+    $this->db->where('jour_planning', $jour);
+    $this->db->group_start();
+    $this->db->where('heure_debut <=', $heure_debut);
+    $this->db->where('heure_fin >', $heure_debut);
+    $this->db->or_group_start();
+    $this->db->where('heure_debut <', $heure_fin);
+    $this->db->where('heure_fin >=', $heure_fin);
+    $this->db->group_end();
+    $this->db->group_end();
+    $query = $this->db->get('planning');
+    return $query->num_rows() === 0; // TRUE si disponible
+}
+
+// Vérifie la disponibilité d'une salle
+public function is_room_available($idSalle, $jour, $heure_debut, $heure_fin) {
+    $this->db->where('idSalle', $idSalle);
+    $this->db->where('jour_planning', $jour);
+    $this->db->group_start();
+    $this->db->where('heure_debut <=', $heure_debut);
+    $this->db->where('heure_fin >', $heure_debut);
+    $this->db->or_group_start();
+    $this->db->where('heure_debut <', $heure_fin);
+    $this->db->where('heure_fin >=', $heure_fin);
+    $this->db->group_end();
+    $this->db->group_end();
+    $query = $this->db->get('planning');
+    return $query->num_rows() === 0; // TRUE si disponible
+}
+}
+    

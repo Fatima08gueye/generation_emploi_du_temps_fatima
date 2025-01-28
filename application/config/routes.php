@@ -140,3 +140,6 @@ $route['cours/delete/(:num)'] = 'C_cours/delete/$1';
 
 // $route['C_generation'] = 'C_generation/index';
 $route['C_generation/generer_by_niveau'] = 'C_generation/generer_by_niveau';
+
+$route['generation/recuperer_quantumhoraire_par_classe_niveau_serie/(:num)/(:num)/(:num)'] = 'generation/recuperer_quantumhoraire_par_classe_niveau_serie/$1/$2/$3';
+

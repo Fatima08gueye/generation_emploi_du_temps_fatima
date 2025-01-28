@@ -66,5 +66,27 @@ class M_quantumhor extends CI_Model
     {
         return $this->db->delete('quantumhor', ['idQuantum' => $id]);
     }
+ /**
+     * Récupère les quanta horaires pour un niveau et une série.
+     *
+     * @param int $idNiveau L'ID du niveau
+     * @param int $idSerie L'ID de la série
+     * @return array Liste des quanta horaires
+     */
+    public function get_quantum_by_niveau_serie($idNiveau, $idSerie)
+    {
+        $this->db->select('q.idQuantum, q.nbheuresTotal, d.idDiscipline, d.codeDiscipline as discipline');
+        $this->db->from('quantumhor q');
+        $this->db->join('discipline d', 'q.idDiscipline = d.idDiscipline');
+        $this->db->where('q.idNiveau', $idNiveau);
+        $this->db->where('q.idSerie', $idSerie);
+        $query = $this->db->get();
+
+        if ($query->num_rows() > 0) {
+            return $query->result();
+        }
+
+        return [];
+    }
 }
 ?>

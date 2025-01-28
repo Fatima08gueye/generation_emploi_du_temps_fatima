@@ -22,13 +22,13 @@
             <?php foreach ($plannings as $planning): ?>
                 <tr>
                     <td><?= $planning['id_planning_horaire']; ?></td>
+                    <td><?= $planning['jour_planning']; ?></td>
+                    <td><?= $planning['heure_debut']; ?></td>
+                    <td><?= $planning['heure_fin']; ?></td>
                     <td><?= $planning['nomClasse']; ?></td>
                     <td><?= $planning['nomProfesseur']; ?></td>
                     <td><?= $planning['codeDiscipline']; ?></td>
                     <td><?= $planning['libelleSalle']; ?></td>
-                    <td><?= $planning['jour_planning']; ?></td>
-                    <td><?= $planning['heure_debut']; ?></td>
-                    <td><?= $planning['heure_fin']; ?></td>
                     
                     
                     
