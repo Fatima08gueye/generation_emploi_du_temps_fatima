@@ -6,75 +6,76 @@ class C_salle extends CI_Controller
     public function __construct()
     {
         parent::__construct();
-        $this->load->model('M_salle'); // Charger le modèle M_salle
+        $this->load->model('M_salle');       // Modèle pour les salles
+        $this->load->model('M_typesalle');   // Modèle pour les types de salle
+        $this->load->library('form_validation');
     }
 
-    // Afficher la liste des salles
+    // Liste de toutes les salles
     public function index()
     {
-        $data['salles'] = $this->M_salle->getAllSalles(); // Récupère toutes les salles
+        $data['salles'] = $this->M_salle->getAllSalles();
         $this->load->view('Salle/index', $data);
     }
 
-    // Charger le formulaire pour ajouter une salle
+    // Formulaire pour créer une nouvelle salle
     public function create()
     {
-        $this->load->view('Salle/create');
+        $data['typesalles'] = $this->M_typesalle->getAll();
+        $this->load->view('Salle/create', $data);
     }
 
-    // Sauvegarder une nouvelle série
+    // Enregistrer une nouvelle salle
     public function save()
     {
         $this->form_validation->set_rules('libelleSalle', 'Libelle Salle', 'required');
-        $this->form_validation->set_rules('typeSalle', 'Type Salle', 'required');
+        $this->form_validation->set_rules('idTypeSalle', 'Type Salle', 'required');
 
         if ($this->form_validation->run()) {
             $data = $this->input->post();
-            unset($data['submit']); // Retirer le bouton 'submit' des données
+            unset($data['submit']);
             if ($this->M_salle->addSalle($data)) {
                 $this->session->set_flashdata('msg', 'Salle ajoutée avec succès.');
             } else {
                 $this->session->set_flashdata('msg', 'Échec de l\'ajout de la salle.');
             }
-            return redirect('C_salle/index');
+            redirect('C_salle/index');
         } else {
-            $this->load->view('Salle/create');
+            $data['typesalles'] = $this->M_typesalle->getAll();
+            $this->load->view('Salle/create', $data);
         }
     }
 
-    // Charger le formulaire pour modifier une série
+    // Formulaire pour modifier une salle
     public function update($id)
     {
-        $this->load->model('M_salle');
-        $salle = $this->M_salle->getSinglesalle($id); // Récupérer les données du salle
-        $this->load->view('Salle/edit', ['salle' => $salle]); // Charger la vue de modification
+        $data['salle'] = $this->M_salle->getSingleSalle($id);
+        $data['typesalles'] = $this->M_typesalle->getAlltypes();
+        $this->load->view('Salle/edit', $data);
     }
 
-    // Modifier une série existante
+    // Modifier une salle existante
     public function change($id)
     {
-        // Règles de validation
         $this->form_validation->set_rules('libelleSalle', 'Libelle Salle', 'required');
-        $this->form_validation->set_rules('typeSalle', 'Type Salle', 'required');
+        $this->form_validation->set_rules('idtypeSalle', 'Type Salle', 'required');
 
         if ($this->form_validation->run()) {
             $data = $this->input->post();
-            unset($data['submit']); // Supprimer le bouton submit des données
+            unset($data['submit']);
 
-            $this->load->model('M_salle');
             if ($this->M_salle->updateSalle($data, $id)) {
                 $this->session->set_flashdata('msg', 'Salle modifiée avec succès.');
             } else {
                 $this->session->set_flashdata('msg', 'Échec de la modification de la salle.');
             }
-
-            return redirect('C_salle/index'); // Rediriger vers l'index des niveaux
+            redirect('C_salle/index');
         } else {
-            $this->update($id); // Recharger la vue en cas d'erreur de validation
+            $this->update($id); // Recharge la vue en cas d'erreur de validation
         }
     }
 
-    // Supprimer une série
+    // Supprimer une salle
     public function delete($id)
     {
         if ($this->M_salle->deleteSalle($id)) {
@@ -82,6 +83,6 @@ class C_salle extends CI_Controller
         } else {
             $this->session->set_flashdata('msg', 'Échec de la suppression de la salle.');
         }
-        return redirect('C_salle/index');
+        redirect('C_salle/index');
     }
 }

@@ -9,7 +9,7 @@
         <div class="form-group">
             <label for="tauxHoraire" class="form-label mt-4">Taux Horaire</label>
             <div class="col-md-5">
-                <?php echo form_input(['name' => 'tauxHoraire','type' => 'time', 'placeholder' => 'Taux Horaire', 'class' => 'form-control']); ?>
+                <?php echo form_input(['name' => 'tauxHoraire','type' => 'text', 'placeholder' => 'Taux Horaire', 'class' => 'form-control']); ?>
             </div>
             <div class="col-md-5">
                 <?php echo form_error('tauxHoraire', '<div class="text-danger">', '</div>'); ?>

@@ -1,14 +1,102 @@
 <!DOCTYPE html>
 <!-- saved from url=(0084)https://rqr57mjrnr2bh55xwy5w.c.wbsm.ai/?v=25&__websim_origin=https%3A%2F%2Fwebsim.ai -->
-<html w-tid="0"><head w-tid="1"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>html{min-height:100%}.ctxmenu{position:fixed;border:1px solid #999;padding:2px 0;box-shadow:#aaa 3px 3px 3px;background:#fff;margin:0;z-index:9999;overflow-y:auto;font:15px Verdana, sans-serif;box-sizing:border-box}.ctxmenu li{margin:1px 0;display:block;position:relative;user-select:none}.ctxmenu li.heading{font-weight:bold;margin-left:-5px}.ctxmenu li span{display:block;padding:2px 20px;cursor:default}.ctxmenu li a{color:inherit;text-decoration:none}.ctxmenu li.icon{padding-left:15px}.ctxmenu img.icon{position:absolute;width:18px;left:10px;top:2px}.ctxmenu li.disabled{color:#ccc}.ctxmenu li.divider{border-bottom:1px solid #aaa;margin:5px 0}.ctxmenu li.interactive:hover{background:rgba(0, 0, 0, .1)}.ctxmenu li.submenu::after{content:"";position:absolute;display:block;top:0;bottom:0;right:.4em;margin:auto .1rem auto auto;border-right:1px solid #000;border-top:1px solid #000;transform:rotate(45deg);width:.3rem;height:.3rem}.ctxmenu li.submenu.disabled::after{border-color:#ccc}</style>
-  <!--<base href="" simulated-href="." w-tid="2">--><base href=".">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-<link rel="stylesheet" href="./fonts.css">
-<link rel="stylesheet" href="./ctxmenu.css">
+<html w-tid="0">
+
+<head w-tid="1">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <style>
+    html {
+      min-height: 100%
+    }
+
+    .ctxmenu {
+      position: fixed;
+      border: 1px solid #999;
+      padding: 2px 0;
+      box-shadow: #aaa 3px 3px 3px;
+      background: #fff;
+      margin: 0;
+      z-index: 9999;
+      overflow-y: auto;
+      font: 15px Verdana, sans-serif;
+      box-sizing: border-box
+    }
+
+    .ctxmenu li {
+      margin: 1px 0;
+      display: block;
+      position: relative;
+      user-select: none
+    }
+
+    .ctxmenu li.heading {
+      font-weight: bold;
+      margin-left: -5px
+    }
+
+    .ctxmenu li span {
+      display: block;
+      padding: 2px 20px;
+      cursor: default
+    }
+
+    .ctxmenu li a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .ctxmenu li.icon {
+      padding-left: 15px
+    }
+
+    .ctxmenu img.icon {
+      position: absolute;
+      width: 18px;
+      left: 10px;
+      top: 2px
+    }
+
+    .ctxmenu li.disabled {
+      color: #ccc
+    }
+
+    .ctxmenu li.divider {
+      border-bottom: 1px solid #aaa;
+      margin: 5px 0
+    }
+
+    .ctxmenu li.interactive:hover {
+      background: rgba(0, 0, 0, .1)
+    }
+
+    .ctxmenu li.submenu::after {
+      content: "";
+      position: absolute;
+      display: block;
+      top: 0;
+      bottom: 0;
+      right: .4em;
+      margin: auto .1rem auto auto;
+      border-right: 1px solid #000;
+      border-top: 1px solid #000;
+      transform: rotate(45deg);
+      width: .3rem;
+      height: .3rem
+    }
+
+    .ctxmenu li.submenu.disabled::after {
+      border-color: #ccc
+    }
+  </style>
+  <!--<base href="" simulated-href="." w-tid="2">-->
+  <base href=".">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./ctxmenu.css">
 
 
 
-  
+
   <meta name="viewport" content="width=device-width,initial-scale=1" w-tid="4">
   <title w-tid="5">Générateur d'Emploi du Temps Scolaire</title>
 
@@ -126,6 +214,7 @@
       color: white;
       border: none;
       padding: 1.2rem;
+      /* padding: 20px 20px; */
       font-size: 1.1rem;
       border-radius: 12px;
       cursor: pointer;
@@ -147,7 +236,7 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
       transform: rotate(45deg);
       transition: transform 0.5s ease;
     }
@@ -166,6 +255,10 @@
       transition: transform 0.3s ease;
     }
 
+    .generate-all-btngrs {
+      width: 292px;
+      margin-top: 50px;
+    }
     .generate-all-btn {
       background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
       color: white;
@@ -179,12 +272,14 @@
       font-weight: 600;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       position: relative;
       overflow: hidden;
       margin-left: 1rem;
       box-shadow: 0 4px 15px rgba(23, 195, 178, 0.2);
       animation: pulse 2s infinite;
+      text-decoration: none;
     }
 
     .generate-all-btn::before {
@@ -194,7 +289,7 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
       transform: rotate(45deg);
       transition: transform 0.5s ease;
     }
@@ -223,9 +318,17 @@
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 4px 15px rgba(23, 195, 178, 0.2); }
-      50% { box-shadow: 0 4px 25px rgba(23, 195, 178, 0.4); }
-      100% { box-shadow: 0 4px 15px rgba(23, 195, 178, 0.2); }
+      0% {
+        box-shadow: 0 4px 15px rgba(23, 195, 178, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 4px 25px rgba(23, 195, 178, 0.4);
+      }
+
+      100% {
+        box-shadow: 0 4px 15px rgba(23, 195, 178, 0.2);
+      }
     }
 
     .hidden {
@@ -252,8 +355,8 @@
       border-radius: 15px;
       width: 90%;
       max-width: 800px;
-      max-height: 80vh;
-      overflow-y: auto;
+      /* max-height: 80vh; */
+      /* overflow-y: auto; */
       position: relative;
       transform: scale(0.9);
       opacity: 0;
@@ -280,7 +383,8 @@
       margin-top: 20px;
     }
 
-    .timetable th, .timetable td {
+    .timetable th,
+    .timetable td {
       border: 1px solid #ddd;
       padding: 12px;
       text-align: center;
@@ -314,7 +418,7 @@
       background: var(--background-light);
       transform: scale(1.05);
       z-index: 1;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
 
     /* Animation classes */
@@ -331,6 +435,7 @@
         opacity: 0;
         transform: translateY(20px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -342,6 +447,7 @@
         opacity: 1;
         transform: translateY(0);
       }
+
       to {
         opacity: 0;
         transform: translateY(-10px);
@@ -351,7 +457,7 @@
     .ripple {
       position: absolute;
       border-radius: 50%;
-      background: rgba(255,255,255,0.4);
+      background: rgba(255, 255, 255, 0.4);
       transform: scale(0);
       animation: ripple 0.6s linear;
       pointer-events: none;
@@ -368,15 +474,15 @@
       .container {
         padding: 2rem;
       }
-      
+
       h1 {
         font-size: 2.2em;
       }
-      
+
       .grade-title {
         font-size: 1.5em;
       }
-      
+
       .class-grid {
         grid-template-columns: 1fr;
       }
@@ -422,225 +528,636 @@
     }
 
     @keyframes floatCircle {
-      0%, 100% { 
-        transform: translate(0, 0) rotate(0deg); 
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg);
       }
-      25% { 
-        transform: translate(15px, -15px) rotate(5deg); 
+
+      25% {
+        transform: translate(15px, -15px) rotate(5deg);
       }
-      50% { 
-        transform: translate(0, -30px) rotate(0deg); 
+
+      50% {
+        transform: translate(0, -30px) rotate(0deg);
       }
-      75% { 
-        transform: translate(-15px, -15px) rotate(-5deg); 
+
+      75% {
+        transform: translate(-15px, -15px) rotate(-5deg);
       }
     }
   </style>
+  <style w-tid="8">
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --accent-color: #2980b9;
+      --background-light: #ecf0f1;
+      --text-dark: #2c3e50;
+      --cell-hover: #e8f4f8;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #f6f9fc 0%, #ffffff 100%);
+      padding: 2rem;
+    }
+
+    .timetable-container {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(44, 62, 80, 0.1);
+      padding: 3rem;
+      margin: 0 auto;
+      max-width: 1200px;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      animation: containerFadeIn 0.8s ease-out forwards;
+    }
+
+    @keyframes containerFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--primary-color);
+      font-size: 3.2em;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .class-info {
+      color: var(--accent-color);
+      font-size: 1.4em;
+      font-weight: 500;
+      margin-top: 1rem;
+      opacity: 0;
+      animation: slideUp 0.6s ease-out 0.3s forwards;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .timetable {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 15px;
+      margin-top: 2rem;
+    }
+
+    .timetable th,
+    .timetable td {
+      padding: 1.3rem;
+      text-align: center;
+      border: none;
+    }
+
+    .timetable th {
+      background: linear-gradient(145deg, var(--primary-color), var(--accent-color));
+      color: white;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.95em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timetable th:first-child {
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+    }
+
+    .timetable th:last-child {
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .course-cell {
+      background: var(--background-light);
+      padding: 1.2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: translateZ(0);
+    }
+
+    .course-cell:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      background: var(--cell-hover);
+    }
+
+    .course-name {
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 0.6rem;
+      font-size: 1.15em;
+    }
+
+    .course-teacher {
+      font-size: 0.95em;
+      color: var(--accent-color);
+      font-weight: 500;
+    }
+
+    .course-room {
+      font-size: 0.9em;
+      color: var(--secondary-color);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    .time-column {
+      background: var(--accent-color);
+      color: white;
+      font-weight: 600;
+      width: 130px;
+      border-radius: 12px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .empty-cell {
+      background: rgba(236, 240, 241, 0.4);
+      border-radius: 15px;
+      transition: all 0.4s ease;
+    }
+
+    .empty-cell:hover {
+      background: rgba(236, 240, 241, 0.7);
+      transform: scale(1.02);
+    }
+
+    .current-time {
+      position: relative;
+    }
+
+    .current-time::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 5px;
+      background: var(--secondary-color);
+      animation: glow 2s infinite;
+      border-radius: 3px;
+    }
+
+    @keyframes glow {
+      0% {
+        box-shadow: 0 0 5px var(--secondary-color);
+      }
+
+      50% {
+        box-shadow: 0 0 20px var(--secondary-color);
+      }
+
+      100% {
+        box-shadow: 0 0 5px var(--secondary-color);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .timetable-container {
+        padding: 1.5rem;
+      }
+
+      .timetable th,
+      .timetable td {
+        padding: 0.8rem;
+        font-size: 0.9em;
+      }
+
+      h1 {
+        font-size: 2.2em;
+      }
+    }
+
+    
+  </style>
 </head>
+
 <body w-tid="9">
 
-<div class="background-decorator" w-tid="10">
-  <div class="circle circle-1" w-tid="11"></div>
-  <div class="circle circle-2" w-tid="12"></div>
-  <div class="circle circle-3" w-tid="13"></div>
-</div>
-
-<div class="container" w-tid="14">
-  <h1 w-tid="15">Génération Par Niveau</h1>
-  <?php if (!empty($niveaux)): ?>
-    <?php foreach ($niveaux as $niveau): ?>
-        <div class="grade-section">
-            <div class="grade-header">
-                <h2 class="grade-title"><?php echo $niveau->libelle; ?></h2>
-                <i class="fas grade-icon fa-chevron-down"></i>
-                <button class="generate-all-btn">
-                    <i class="fas fa-calendar-week"></i>
-                    <span>Générer Tous</span>
-                </button>
-            </div>
-            <div class="class-grid fade-in fade-out hidden">
-                <?php if (!empty($niveau->classes)): ?>
-                    <?php foreach ($niveau->classes as $classe): ?>
-                        <button class="class-btn" data-class="<?php echo strtolower(str_replace(' ', '', $classe->nomClasse)); ?>">
-                            <i class="fas fa-calendar-alt"></i>
-                            <?php echo $classe->nomClasse; ?>
-                        </button>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p class="no-classes">Aucune classe trouvée pour ce niveau.</p>
-                <?php endif; ?>
-            </div>
-        </div>
-    <?php endforeach; ?>
-<?php else: ?>
-    <p class="no-niveaux">Aucun niveau disponible.</p>
-<?php endif; ?>
-
-</div>
-
-<!-- Modal for timetable -->
-<div class="modal" id="timetableModal" w-tid="58" style="display: none;">
-  <div class="modal-content" w-tid="59">
-    <span class="close-modal" w-tid="60">×</span>
-    <h2 id="modalTitle" style="text-align: center; color: var(--primary-color);" w-tid="61">Emplois du Temps - Terminale</h2>
-    <div id="timetableBody" w-tid="62"><h3>Emploi du Temps - TS1</h3><table><tbody><tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr><tr><td>8h-10h</td><td>SVT</td><td>SVT</td><td>Physique</td><td>Philosophie</td><td>Mathématiques</td></tr><tr><td>10h-12h</td><td>EPS</td><td>Français</td><td>Français</td><td>Français</td><td>Physique</td></tr><tr><td>14h-16h</td><td>Mathématiques</td><td>Histoire-Géo</td><td>SVT</td><td>SVT</td><td>EPS</td></tr><tr><td>16h-18h</td><td>Anglais</td><td>Anglais</td><td>Histoire-Géo</td><td>Physique</td><td>EPS</td></tr></tbody></table><hr><h3>Emploi du Temps - TS2</h3><table><tbody><tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr><tr><td>8h-10h</td><td>Philosophie</td><td>SVT</td><td>Histoire-Géo</td><td>Philosophie</td><td>Histoire-Géo</td></tr><tr><td>10h-12h</td><td>Mathématiques</td><td>EPS</td><td>Histoire-Géo</td><td>Français</td><td>Anglais</td></tr><tr><td>14h-16h</td><td>Mathématiques</td><td>EPS</td><td>Philosophie</td><td>EPS</td><td>SVT</td></tr><tr><td>16h-18h</td><td>Français</td><td>Français</td><td>Anglais</td><td>EPS</td><td>SVT</td></tr></tbody></table><hr><h3>Emploi du Temps - TS3</h3><table><tbody><tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr><tr><td>8h-10h</td><td>Histoire-Géo</td><td>Anglais</td><td>SVT</td><td>Mathématiques</td><td>Histoire-Géo</td></tr><tr><td>10h-12h</td><td>EPS</td><td>Anglais</td><td>SVT</td><td>Philosophie</td><td>Histoire-Géo</td></tr><tr><td>14h-16h</td><td>Mathématiques</td><td>Anglais</td><td>Philosophie</td><td>SVT</td><td>Anglais</td></tr><tr><td>16h-18h</td><td>EPS</td><td>Mathématiques</td><td>EPS</td><td>Anglais</td><td>Mathématiques</td></tr></tbody></table></div>
+  <div class="background-decorator" w-tid="10">
+    <div class="circle circle-1" w-tid="11"></div>
+    <div class="circle circle-2" w-tid="12"></div>
+    <div class="circle circle-3" w-tid="13"></div>
   </div>
-</div>
 
-<script type="text/javascript" crossorigin="anonymous" src="./recorder.js.téléchargement"></script><script w-tid="63">document.addEventListener('DOMContentLoaded', () => {
-  const buttons = document.querySelectorAll('.class-btn');
-  const gradeHeaders = document.querySelectorAll('.grade-header');
-  const modal = document.getElementById('timetableModal');
-  const closeModal = document.querySelector('.close-modal');
-  const modalTitle = document.getElementById('modalTitle');
-  const timetableBody = document.getElementById('timetableBody');
-  const timeSlots = ['8h-10h', '10h-12h', '14h-16h', '16h-18h'];
-  const subjects = ['Mathématiques', 'Physique', 'SVT', 'Français', 'Histoire-Géo', 'Anglais', 'Philosophie', 'EPS'];
-  const generateAllBtns = document.querySelectorAll('.generate-all-btn');
-  const gradeClassesMap = {
-    'Terminale': ['TS1', 'TS2', 'TS3'],
-    'Première': ['PS1', 'PS2', 'PS3'],
-    'Seconde': ['2nde 1', '2nde 2', '2nde 3']
-  };
-  gradeHeaders.forEach(header => {
-    header.addEventListener('click', function () {
-      const classGrid = this.nextElementSibling;
-      const icon = this.querySelector('.grade-icon');
-      if (classGrid.classList.contains('hidden')) {
-        classGrid.classList.remove('hidden');
-        classGrid.classList.add('fade-in');
-        icon.classList.remove('fa-chevron-down');
-        icon.classList.add('fa-chevron-up');
-      } else {
-        classGrid.classList.add('fade-out');
-        setTimeout(() => {
-          classGrid.classList.add('hidden');
-          icon.classList.remove('fa-chevron-up');
-          icon.classList.add('fa-chevron-down');
-        }, 300);
+  <!DOCTYPE html>
+  <html lang="fr">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Génération Par Niveau</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<?= base_url('assets/css/fonts.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/ctxmenu.css') ?>">
+
+
+
+
+    <link rel="stylesheet" href="./fonts.css">
+    <link rel="stylesheet" href="./ctxmenu.css">
+
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" w-tid="4">
+    <title w-tid="5">Emploi du Temps</title>
+
+    <link href="./css2" rel="stylesheet" w-tid="6">
+    <link href="./all.min.css" rel="stylesheet" w-tid="7">
+
+    <style>
+      .class-planning {
+        margin: 1em 0;
       }
-    });
-  });
-  function generateRandomTimetable() {
-    let timetable = '<table class="timetable">';
-    timetable += '<tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr>';
-    timeSlots.forEach((time, rowIndex) => {
-      timetable += '<tr>';
-      timetable += `<td>${time}</td>`;
-      for (let i = 0; i < 5; i++) {
-        const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
-        const delay = (rowIndex * 5 + i) * 50;
-        timetable += `<td style="animation: fadeIn 0.5s ease forwards ${delay}ms; opacity: 0">${randomSubject}</td>`;
+
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
       }
-      timetable += '</tr>';
-    });
-    timetable += '</table>';
-    return timetable;
-  }
-  function generateAllTimetables(gradeClasses) {
-    let timetables = '';
-    gradeClasses.forEach((gradeClass, index) => {
-      timetables += `<h3>Emploi du Temps - ${gradeClass}</h3>`;
-      timetables += '<table>';
-      timetables += '<tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr>';
-      timeSlots.forEach(time => {
-        timetables += '<tr>';
-        timetables += `<td>${time}</td>`;
-        for (let i = 0; i < 5; i++) {
-          const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
-          timetables += `<td>${randomSubject}</td>`;
-        }
-        timetables += '</tr>';
+
+      .modal-content {
+        background: #fff;
+        padding: 1em;
+        border-radius: .5em;
+        width: 80%;
+        max-width: 600px;
+      }
+
+      .close-modal {
+        float: right;
+        cursor: pointer;
+      }
+
+      .codeDiscipline {
+        font-weight: 700;
+        color: #34495e;
+        font-family: 'Times New Roman', Times, sans-serif;
+        font-size: 20px;
+      }
+      .nomProfesseur {
+        font-weight: 200;
+        color:rgb(19, 19, 19);
+        font-family: 'Times New Roman', Times, sans-serif;
+        font-size: 17px;
+      }
+      .libelleSalle {
+        font-weight: 400;
+        color:rgb(19, 19, 19);
+        font-family: 'Times New Roman', Times, sans-serif;
+        font-size: 18px;
+      }
+
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Génération Par Niveau</h1>
+<a href="<?php echo site_url('C_generation/generer_automatiquement'); ?>" class="btn btn-success generate-all-btn generate-all-btngrs" onclick="return confirm('Êtes-vous sûr de vouloir générer automatiquement tous les plannings ? Cela va écraser les anciens.');">
+    <i class="fas fa-calendar-week"></i> Auto-génération globale
+</a>
+      <?php if (!empty($niveaux)): ?>
+        <?php foreach ($niveaux as $niveau): ?>
+          <div class="grade-section">
+            <div class="grade-header">
+              <h2 class="grade-title"><?= htmlspecialchars($niveau->libelle) ?></h2>
+              <i class="fas grade-icon fa-chevron-down toggle-classes-icon"></i>
+              <a href="<?= site_url('C_generation/generer_par_niveau_serie/' . $niveau->idNiveau) ?>" class="btn btn-success generate-all-btn">
+                <i class="fas fa-calendar-week"></i> Générer tout
+              </a>
+            </div>
+
+            <div class="class-grid hidden fade-in fade-out">
+              <?php if (!empty($niveau->classes)): ?>
+                <?php foreach ($niveau->classes as $classe): ?>
+                  <button class="class-btn" onclick="openModalWithPlanning(<?= $classe->idClasse ?>)">
+                    <i class="fas fa-calendar-alt"></i> <?= htmlspecialchars($classe->nomClasse) ?>
+                  </button>
+
+                  <!-- Planning caché à injecter dans la modale -->
+                  <div id="planning-<?= $classe->idClasse ?>" data-nomclasse="<?= htmlspecialchars($classe->nomClasse) ?>" style="display: none;">
+                    <?php if (isset($plannings[$classe->idClasse]) && !empty($plannings[$classe->idClasse])): ?>
+                      <?php
+                      $jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+                      $creneaux = [];
+
+                      foreach ($plannings[$classe->idClasse] as $p) {
+                        $horaire = $p['heure_debut'] . ' - ' . $p['heure_fin'];
+                        if (!in_array($horaire, $creneaux)) {
+                          $creneaux[] = $horaire;
+                        }
+                      }
+
+                      sort($creneaux);
+                      ?>
+
+                      <table class="table table-bordered table-striped" cellpadding="5" cellspacing="0">
+                        <thead>
+                          <tr>
+                            <th>Horaire</th>
+                            <?php foreach ($jours as $jour): ?>
+                              <th><?= $jour ?></th>
+                            <?php endforeach; ?>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <?php foreach ($creneaux as $creneau): ?>
+                            <tr>
+                              <td><?= $creneau ?></td>
+                              <?php foreach ($jours as $jour): ?>
+                                <td>
+                                  <?php
+                                  $found = false;
+                                  foreach ($plannings[$classe->idClasse] as $p) {
+                                    $heure = $p['heure_debut'] . ' - ' . $p['heure_fin'];
+                                    if ($p['jour_planning'] === $jour && $heure === $creneau) {
+                                      // echo '<div class="course-cell">';
+                                      // echo '<div class="course-name">' . htmlspecialchars($p['codeDiscipline']) . '</div>';
+                                      // echo '<div class="course-teacher">' . htmlspecialchars($p['nomProfesseur']) . ' ' . htmlspecialchars($p['prenomProfesseur']) . '</div>';
+                                      // echo '<div class="course-room">' . htmlspecialchars($p['libelleSalle']) . '</div>';
+                                      // echo '</div>';
+                                      echo '<div class="globale">';
+                                      echo '<div class="codeDiscipline">' . htmlspecialchars($p['codeDiscipline']) . '</br>' . '</div>';
+                                      echo '<div class="nomProfesseur">' . htmlspecialchars($p['nomProfesseur']) . '</br>' . '</div>';
+                                      echo '<div class="libelleSalle">' . htmlspecialchars($p['libelleSalle']) . '</div>';
+                                      echo '</div>';
+                                      $found = true;
+                                      break;
+                                    }
+                                  }
+                                  if (!$found) {
+                                    echo '-';
+                                  }
+                                  ?>
+                                </td>
+                              <?php endforeach; ?>
+                            </tr>
+                          <?php endforeach; ?>
+                        </tbody>
+                      </table>
+
+
+                    <?php else: ?>
+                      <p>Aucun planning disponible pour cette classe.</p>
+                    <?php endif; ?>
+                  </div>
+                <?php endforeach; ?>
+              <?php else: ?>
+                <p class="no-classes">Aucune classe trouvée pour ce niveau.</p>
+              <?php endif; ?>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      <?php else: ?>
+        <p class="no-niveaux">Aucun niveau disponible.</p>
+      <?php endif; ?>
+
+    </div>
+
+    <!-- ✅ Script pour activer l'affichage/masquage des classes -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const headers = document.querySelectorAll('.grade-header');
+
+        headers.forEach(header => {
+          const toggleIcon = header.querySelector('.toggle-classes-icon');
+          const classGrid = header.parentElement.querySelector('.class-grid');
+
+          toggleIcon.addEventListener('click', () => {
+            classGrid.classList.toggle('hidden');
+            toggleIcon.classList.toggle('fa-chevron-down');
+            toggleIcon.classList.toggle('fa-chevron-up');
+          });
+        });
       });
-      timetables += '</table>';
-      if (index < gradeClasses.length - 1) {
-        timetables += '<hr>';
-      }
-    });
-    return timetables;
-  }
-  buttons.forEach(button => {
-    button.addEventListener('click', function (e) {
-      e.preventDefault();
-      const selectedClass = this.dataset.class;
-      modalTitle.textContent = `Emploi du Temps - ${selectedClass.toUpperCase()}`;
-      timetableBody.innerHTML = generateRandomTimetable();
-      showModal();
-      const ripple = document.createElement('div');
-      ripple.classList.add('ripple');
-      this.appendChild(ripple);
-      const rect = this.getBoundingClientRect();
-      ripple.style.left = `${e.clientX - rect.left}px`;
-      ripple.style.top = `${e.clientY - rect.top}px`;
-      setTimeout(() => ripple.remove(), 600);
-    });
-    button.addEventListener('mouseenter', function () {
-      const icon = this.querySelector('i');
-      icon.style.transform = 'scale(1.2)';
-    });
-    button.addEventListener('mouseleave', function () {
-      const icon = this.querySelector('i');
-      icon.style.transform = 'scale(1)';
-    });
-  });
-  generateAllBtns.forEach(btn => {
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      const ripple = document.createElement('div');
-      ripple.classList.add('ripple');
-      this.appendChild(ripple);
-      const rect = this.getBoundingClientRect();
-      ripple.style.left = `${e.clientX - rect.left}px`;
-      ripple.style.top = `${e.clientY - rect.top}px`;
-      setTimeout(() => ripple.remove(), 600);
-      const gradeTitle = this.closest('.grade-header').querySelector('.grade-title').textContent;
-      const gradeClasses = gradeClassesMap[gradeTitle];
-      modalTitle.textContent = `Emplois du Temps - ${gradeTitle}`;
-      timetableBody.innerHTML = generateAllTimetables(gradeClasses);
-      showModal();
-      this.style.transform = 'scale(0.95)';
-      setTimeout(() => {
-        this.style.transform = '';
-      }, 200);
-    });
-    btn.addEventListener('mouseenter', function () {
-      const icon = this.querySelector('i');
-      icon.style.transform = 'rotate(15deg)';
-    });
-    btn.addEventListener('mouseleave', function () {
-      const icon = this.querySelector('i');
-      icon.style.transform = 'rotate(0deg)';
-    });
-  });
-  const showModal = () => {
-    modal.style.display = 'flex';
-    requestAnimationFrame(() => {
-      modal.classList.add('active');
-    });
-  };
-  const hideModal = () => {
-    modal.classList.remove('active');
-    modal.addEventListener('transitionend', () => {
-      if (!modal.classList.contains('active')) {
-        modal.style.display = 'none';
-      }
-    }, {
-      once: true
-    });
-  };
-  modal.addEventListener('transitionend', e => {
-    if (!modal.classList.contains('active')) {
-      modal.style.display = 'none';
-    }
-  });
-  closeModal.addEventListener('click', () => {
-    hideModal();
-  });
-  window.addEventListener('click', e => {
-    if (e.target === modal) {
-      hideModal();
-    }
-  });
-});</script>
+    </script>
 
-</body></html>
+    <!-- ✅ Optionnel : styles à ajouter si ce n’est pas déjà fait -->
+    <style>
+      .hidden {
+        display: none;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.3s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      .toggle-classes-icon {
+        cursor: pointer;
+        margin-left: 100px;
+        font-size: 1.2em;
+      }
+
+      .grade-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .class-grid {
+        margin-top: 10px;
+      }
+    </style>
+
+    <!-- Modal -->
+    <div class="modal" id="timetableModal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2 id="modalTitle">Emploi du Temps</h2>
+        <div id="timetableBody"></div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const modal = document.getElementById('timetableModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const timetableBody = document.getElementById('timetableBody');
+        const closeBtn = document.querySelector('.close-modal');
+
+        window.openModalWithPlanning = function(idClasse) {
+          const planningDiv = document.getElementById('planning-' + idClasse);
+          if (!planningDiv) return;
+
+          const nomClasse = planningDiv.getAttribute('data-nomclasse') || nomClasse;
+
+          modalTitle.textContent = 'Emploi du Temps - Classe ' + nomClasse;
+          timetableBody.innerHTML = planningDiv.innerHTML;
+
+          modal.style.display = 'flex';
+          modal.classList.add('active');
+        };
+
+        closeBtn.addEventListener('click', function() {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+          timetableBody.innerHTML = '';
+        });
+
+        window.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            modal.classList.remove('active');
+            modal.style.display = 'none';
+            timetableBody.innerHTML = '';
+          }
+        });
+      });
+    </script>
+
+    <!-- CSS pour la modale -->
+    <style>
+      .class-btn {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        /* padding: 10px 20px; */
+        margin: 5px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .class-btn:hover {
+        background-color: #2980b9;
+      }
+
+      .class-planning {
+        margin: 15px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+      }
+
+      th {
+        background-color: #2c3e50;
+        color: white;
+      }
+
+      tr:hover {
+        background-color: #f1f1f1;
+      }
+
+      .modal-content {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        max-width: 853px;
+        margin: auto;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        /* padding-top: 60px; */
+        padding-top: 9px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .close-modal {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .close-modal:hover {
+        color: black;
+      }
+
+      .container {
+        padding: 30px;
+      }
+
+      h1,
+      h2 {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #34495e;
+      }
+    </style>
+
+
+  </body>
+
+  </html>

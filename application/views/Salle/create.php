@@ -32,10 +32,15 @@
                         <option value="Salle 8">Salle 8</option>
                         <option value="Salle 9">Salle 9</option>
                         <option value="Salle 10">Salle 10</option>
+                        <option value="Salle 11">Salle 11</option>
+                        <option value="Salle 12">Salle 12</option>
+                        <option value="Salle informatique">Salle informatique</option>
                         <option value="Labo PC">Labo PC</option>
                         <option value="Labo SVT">Labo SVT</option>
                         <option value="Labo Technique">Labo Technique</option>
                         <option value="Pas de salle">Pas de Salle</option>
+                        <option value="Terrain de sport">Terrain de Sport</option>
+
                     </select>
                 </div>
                 <div class="col-md-5">
@@ -45,17 +50,19 @@
 
             <!-- Select pour type Salle -->
             <div class="form-group">
-                <label for="typeSalle" class="form-label mt-4">Type Salle</label>
+                <label for="typeSalle" class="form-label mt-4">idtypeSalle</label>
                 <div class="col-md-5">
-                    <select name="typeSalle" class="form-control" required>
-                    <option value="">-- Sélectionner un type de Salle --</option>
+                    <select name="idtypeSalle" class="form-control" required>
+                    <!-- <option value="">-- Sélectionner un type de Salle --</option> -->
                         <option value="Salle de Classe">Salle de Classe</option>
+                        <option value="Salle informatique">Salle informatique</option>
                         <option value="laboratoire">Laboratoire</option>
                         <option value="Pas de Salle">Pas de Salle</option>
+                        <option value="Terrain">Terrain</option>
                     </select>
                 </div>
                 <div class="col-md-5">
-                    <?php echo form_error('typeSalle', '<div class="text-danger">', '</div>'); ?>
+                    <?php echo form_error('idtypeSalle', '<div class="text-danger">', '</div>'); ?>
                 </div>
             </div>
 

@@ -21,22 +21,6 @@
             </div>
         </div>
 
-        <div class="form-group">
-            <label for="idSalle" class="form-label mt-4">Salle</label>
-            <div class="col-lg-5">
-                <select name="idSalle" class="form-control">
-                    <option value="">-- Sélectionnez un Salle --</option>
-                    <?php foreach ($salles as $salle): ?>
-                        <option value="<?= $salle->idSalle; ?>" <?= set_select('idSalle', $salle->idSalle, $salle->idSalle == $cours->idSalle); ?>>
-                            <?= $salle->libelleSalle; ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <div class="col-lg-5">
-                <?php echo form_error('idSalle', '<div class="text-danger">', '</div>'); ?>
-            </div>
-        </div>
 
         <div class="form-group">
             <label for="idProfesseur" class="form-label mt-4">Professeur</label>

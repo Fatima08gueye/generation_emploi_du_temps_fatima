@@ -35,6 +35,7 @@
                     <td><?= $item->niveau; ?></td>
                     <td><?= $item->serie; ?></td>
                     <td><?= $item->discipline; ?></td>
+
                     <td>
                         <?= anchor('C_quantumhor/update/'.$item->idQuantum, 'Modifier', ['class' => 'btn btn-primary']); ?>
                         <?= anchor('C_quantumhor/delete/'.$item->idQuantum, 'Supprimer', [

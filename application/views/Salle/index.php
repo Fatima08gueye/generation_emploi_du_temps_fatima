@@ -24,7 +24,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
         <tr>
             <th>ID</th>
             <th>Libelle Salle</th>
-            <th>Type Salle</th>
+            <th>typeSalle</th>
             <th>Actions</th>
         </tr>
       </thead>

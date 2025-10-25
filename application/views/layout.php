@@ -3,8 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<title>Welcome to CodeIgniter</title>
-	<script type="text/javascript" src="<?php echo base_url('assets/js/bootstrap.js');?>"></script>
-	<script type="text/javascript" src="<?php echo base_url('assets/js/jquery-3.1.0.js');?>"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	<script type="text/javascript" src="<?php echo base_url('assets/js/jquery-3.7.1.min.js');?>"></script>
 	<script type="text/javascript" src="<?php echo base_url('assets/js/sweetalert2.all.min.js');?>"></script>
 	<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">

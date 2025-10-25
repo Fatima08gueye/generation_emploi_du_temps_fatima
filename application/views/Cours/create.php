@@ -1,7 +1,7 @@
 <?php include_once APPPATH.'views/layout.php';?>
 
 <div class="container shadow-lg p-3 mb-5 bg-body rounded">
-    <h2>Ajouter un Cours</h2>
+    <h2>Affecter un professeur</h2>
 
     <form method="post" action="<?= site_url('C_cours/create'); ?>">
 
@@ -21,21 +21,6 @@
             </div>
         </div>
 
-        <div class="form-group">
-            <label for="idSalle" class="form-label mt-4">Salle</label>
-            <div class="col-md-5">
-                <select name="idSalle" class="form-control">
-                    <option value="">-- Sélectionner un Discipline --</option>
-                    <?php if (!empty($salles)): ?>
-                        <?php foreach ($salles as $salle): ?>
-                            <option value="<?= $salle->idSalle ?>"><?= $salle->libelleSalle?></option>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <option value="">Aucun Salle disponible</option>
-                    <?php endif; ?>
-                </select>
-            </div>
-        </div>
 
         <div class="form-group">
             <label for="idProfesseur" class="form-label mt-4">Professeur</label>

@@ -16,8 +16,9 @@ class C_credithoraire extends CI_Controller {
     public function create() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data = array(
-                'tauxHoraire' => $this->input->post('tauxHoraire')
+                'tauxHoraire' => $this->input->post('tauxHoraire'). ':00:00'
             );
+          
             $this->M_credithoraire->insert($data);
             redirect('C_credithoraire');
         } else {
@@ -28,8 +29,9 @@ class C_credithoraire extends CI_Controller {
     public function edit($idCredit) {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data = array(
-                'tauxHoraire' => $this->input->post('tauxHoraire')
+                'tauxHoraire' => $this->input->post('tauxHoraire'). ':00:00'
             );
+      
             $this->M_credithoraire->update($idCredit, $data);
             redirect('C_credithoraire');
         } else {

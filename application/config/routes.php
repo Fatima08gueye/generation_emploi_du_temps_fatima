@@ -139,7 +139,21 @@ $route['cours/edit/(:num)'] = 'C_cours/edit/$1';
 $route['cours/delete/(:num)'] = 'C_cours/delete/$1';
 
 // $route['C_generation'] = 'C_generation/index';
-$route['C_generation/generer_by_niveau'] = 'C_generation/generer_by_niveau';
+$route['C_generation/generer_par_niveau/(:num)'] = 'C_generation/generer_par_niveau/$1';
+
 
 $route['generation/recuperer_quantumhoraire_par_classe_niveau_serie/(:num)/(:num)/(:num)'] = 'generation/recuperer_quantumhoraire_par_classe_niveau_serie/$1/$2/$3';
 
+// $route['C_generation/generateEmploiDuTemps'] = 'C_generation/generateEmploiDuTemps';
+$route['C_generation/(:num)'] = 'C_generation/generer_par_niveau_serie/$1';
+// $route['Planning/generer_by_niveau/(:num)'] = 'C_generation/generer_par_niveau_serie/$1';
+
+$route['ajouter_planning'] = 'C_generation/ajouter_planning';
+$route['generation_emploi_du_temps'] = 'C_generation/afficher_emploi_du_temps';
+
+
+$route['C_generation/create'] = 'C_generation/create';
+$route['C_generation/enregistrer'] = 'C_generation/enregistrer';
+
+$route['C_generation/create'] = 'C_generation/create';
+$route['plannC_generationing/save'] = 'C_generation/save';

@@ -21,7 +21,6 @@ class C_cours extends CI_Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data = array(
                 'idDiscipline' => $this->input->post('idDiscipline'),
-                'idSalle' => $this->input->post('idSalle'),
                 'idProfesseur' => $this->input->post('idProfesseur'),
                 'idClasse' => $this->input->post('idClasse')
             );
@@ -29,7 +28,6 @@ class C_cours extends CI_Controller {
             redirect('C_cours');
         } else {
             $data['disciplines'] = $this->M_discipline->get_all_disciplines();
-            $data['salles'] = $this->M_salle->getAllSalles();
             $data['professeurs'] = $this->M_professeur->get_all_professeurs();
             $data['classes'] = $this->M_classes->getClasses();
             $this->load->view('Cours/create', $data);
@@ -40,7 +38,6 @@ class C_cours extends CI_Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data = array(
                 'idDiscipline' => $this->input->post('idDiscipline'),
-                'idSalle' => $this->input->post('idSalle'),
                 'idProfesseur' => $this->input->post('idProfesseur'),
                 'idClasse' => $this->input->post('idClasse')
             );
@@ -49,7 +46,6 @@ class C_cours extends CI_Controller {
         } else {
             $data['cours'] = $this->M_cours->get_by_id($idCours);
             $data['disciplines'] = $this->M_discipline->get_all_disciplines();
-            $data['salles'] = $this->M_salle->getAllSalles();
             $data['professeurs'] = $this->M_professeur->get_all_professeurs();
             $data['classes'] = $this->M_classes->getClasses();
             $this->load->view('Cours/edit', $data);
@@ -60,4 +56,7 @@ class C_cours extends CI_Controller {
         $this->M_cours->delete($idCours);
         redirect('C_cours');
     }
+
+ 
+
 }

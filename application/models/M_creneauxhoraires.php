@@ -46,4 +46,39 @@ class M_creneauxhoraires extends CI_Model
         // Supprimer l'entrée où l'ID correspond dans la table creneauxhoraires
         return $this->db->delete('creneauxhoraires', ['idCreneau' => $id]);
     }
+
+    // public function get_creneaux_disponibles($idClasse)
+    // {
+    //     // 1. Récupérer tous les créneaux horaires
+    //     $this->db->select('*');
+    //     $this->db->from('creneauxhoraires');
+    //     $all_creneaux = $this->db->get()->result_array();
+    
+    //     // 2. Récupérer les créneaux déjà occupés pour cette classe dans la table 'planning'
+    //     // Utiliser une jointure sur la table 'planning' et 'creneauxhoraires' pour obtenir les créneaux déjà utilisés
+    //     $this->db->select('ch.idCreneau, ch.heuredebut, ch.heurefin, ch.jour');
+    //     $this->db->from('planning p');
+    //     $this->db->join('creneauxhoraires ch', 'p.jours = ch.jour AND p.heure_debut = ch.heuredebut AND p.heure_fin = ch.heurefin');
+    //     $this->db->where('p.idClasse', $idClasse);
+    //     $occupied_slots = $this->db->get()->result_array();
+    
+    //     // 3. Convertir les créneaux occupés en clés pour un accès rapide
+    //     $occupied_keys = [];
+    //     foreach ($occupied_slots as $slot) {
+    //         $occupied_keys[$slot['jour']][$slot['heuredebut'] . '-' . $slot['heurefin']] = true;
+    //     }
+    
+    //     // 4. Filtrer les créneaux disponibles
+    //     $available_slots = [];
+    //     foreach ($all_creneaux as $creneau) {
+    //         $key = $creneau['heuredebut'] . '-' . $creneau['heurefin'];
+    //         if (!isset($occupied_keys[$creneau['jour']][$key])) {
+    //             $available_slots[] = $creneau; // Ajouter le créneau s'il n'est pas occupé
+    //         }
+    //     }
+    
+    //     // 5. Retourner les créneaux disponibles
+    //     return $available_slots;
+    // }
+    
 }

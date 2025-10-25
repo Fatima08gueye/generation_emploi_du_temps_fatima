@@ -14,7 +14,8 @@ class M_priorite extends CI_Model
     $this->db->join('niveau', 'priorite.idNiveau = niveau.idNiveau', 'left');
     $this->db->join('serie', 'priorite.idSerie = serie.idSerie', 'left');
     $this->db->join('discipline', 'priorite.idDiscipline = discipline.idDiscipline', 'left');
-
+     $this->db->order_by('priorite.idSerie', 'DESC');
+     $this->db->order_by('priorite.idNiveau', 'DESC');
     $query = $this->db->get();
 
     if ($query->num_rows() > 0) {
@@ -68,5 +69,24 @@ class M_priorite extends CI_Model
     {
         return $this->db->delete('priorite', ['idPriorite' => $id]);
     }
+
+    // Récupère les disciplines triées par priorité (coefficient), pour un niveau et une série donnés
+//     public function get_priorites_by_niveau_serie($idNiveau, $idSeries)
+// {
+//     $this->db->select('p.coefficient, d.codeDiscipline AS code_discipline, n.codeNiveau AS code_niveau, s.codeSerie AS code_serie');
+//     $this->db->from('priorite p');
+//     $this->db->join('discipline d', 'p.idDiscipline = d.idDiscipline');
+//     $this->db->join('niveau n', 'p.idNiveau = n.idNiveau');
+//     $this->db->join('serie s', 'p.idSerie = s.idSerie');
+//     $this->db->where('p.idNiveau', $idNiveau);
+//     $this->db->where_in('p.idSerie', $idSeries);
+//     $this->db->order_by('p.coefficient', 'DESC');
+    
+//     $query = $this->db->get();
+//     return $query->result();  // Retourne les résultats sous forme d'objet
+// }
+
+
+    
 }
 ?>

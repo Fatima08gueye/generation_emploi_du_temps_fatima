@@ -34,6 +34,8 @@ class C_quantumhor extends CI_Controller
             'idNiveau' => $this->input->post('idNiveau'),
             'idSerie' => $this->input->post('idSerie'),
             'idDiscipline' => $this->input->post('idDiscipline'),
+          
+
         ];
 
         // Insertion des données
@@ -71,6 +73,8 @@ class C_quantumhor extends CI_Controller
             'idNiveau' => $this->input->post('idNiveau'),
             'idSerie' => $this->input->post('idSerie'),
             'idDiscipline' => $this->input->post('idDiscipline'),
+           
+
         ];
         // var_dump($data);
         // die ;

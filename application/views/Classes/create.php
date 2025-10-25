@@ -38,6 +38,7 @@
                 <div class="col-md-5">
                     <select name="idSalle" id="idSalle" class="form-control">
                         <option value="">-- Sélectionner une Salle --</option>
+                        <option value="-99">Pas de Salle</option>
                         <?php foreach ($salles as $salle): ?>
                             <option value="<?= $salle->idSalle ?>"><?= $salle->libelleSalle ?></option>
                         <?php endforeach; ?>
